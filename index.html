@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Trio Wek Wek Adventure’s</title>
+<meta name="claude:search" content="Game platformer 2D bergaya Mario Bros berjudul Trio Wek Wek Adventure’s dengan 8 level. Pemain memilih satu dari tiga karakter chibi, mencari kunci, masuk pintu ke ruang bawah tanah, mengambil kunci kedua, lalu mencari pintu keluar sambil menembak berbagai monster seperti hantu, mumi, laba-laba, ksatria tengkorak, dan monster Tugas yang lucu tapi berubah seram saat didekati. Ada musik latar, efek suara, dan tombol layar sentuh untuk HP.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="960" height="540"></canvas>
+<div id="ui">
+ <div id="menu" class="scr"><img id="logo" data-i="logo" alt="Trio Wek Wek Adventure’s"><img class="mb" data-i="bstart" data-go="start" style="width:28cqw" alt="Start"><div class="row"><img class="mb" data-i="blevel" data-go="levels" style="width:19cqw" alt="Level"><img class="mb" data-i="bchar" data-go="chars" style="width:19cqw" alt="Pilih Karakter"><img class="mb" data-i="binfo" data-go="info" style="width:19cqw" alt="Informasi"><img class="mb" data-i="bset" data-go="set" style="width:19cqw" alt="Setting"></div></div>
+ <div id="levels" class="scr hide"><img data-i="blevel" style="width:22cqw" alt="Level"><div id="lgrid"></div><button class="pill" data-go="menu">‹ Kembali</button></div>
+ <div id="chars" class="scr hide"><h2>Pilih Karakter</h2><div class="row" id="cards"></div><div class="row"><button class="pill" data-go="menu">‹ Kembali</button><img class="mb" data-i="bstart" data-go="start" style="width:17cqw" alt="Start"></div></div>
+ <div id="info" class="scr hide"><h2>Informasi</h2><div class="txt"><p><b>Tujuan tiap level:</b> cari <b>kunci emas</b> → masuk pintu ke <b>Ruang Bawah Tanah</b> → ambil <b>kunci kedua</b> → kembali lewat pintu itu → cari <b>pintu keluar</b> di ujung level. Masuk pintu dengan <b>berdiri diam sebentar</b> di depannya.</p><p><b>Kontrol:</b> ← → / A D jalan · Spasi / W lompat · J / K tembak · T auto-tembak · Esc jeda. Di HP pakai tombol layar.</p><p><b>Musuh:</b> hantu, bapak jas hitam, laba-laba, mumi, penyihir ungu (menembak bola sihir), ksatria tengkorak, pengendara motor, dan monster <b>Tugas</b>: awalnya lucu, tapi kalau kamu mendekat dia berubah seram dan ngebut! Level 8 dijaga bos bertanduk.</p><p><b>Tips:</b> injak musuh untuk mengalahkannya, makan sushi untuk nyawa +1. Putar HP ke landscape.</p></div><button class="pill" data-go="menu">‹ Kembali</button></div>
+ <div id="set" class="scr hide"><h2>Setting</h2><div class="row"><button class="pill" id="sMusic"></button><button class="pill" id="sSfx"></button></div><div class="row"><button class="pill" id="sAuto"></button><button class="pill" id="sPad"></button></div><div class="row"><button class="pill" id="sAll"></button></div><button class="pill" data-go="menu">‹ Kembali</button></div>
+</div>
+<div id="pause">⏸</div>
+<div id="pad"><div><img data-i="bleft" id="bl" style="width:13cqw" alt="Kiri"><img data-i="bright" id="br" style="width:13cqw" alt="Kanan"></div><div><img data-i="bjump" id="bj" style="width:21cqw" alt="Jump"><img data-i="bfire" id="bf" style="width:21cqw" alt="Tembak"></div></div>
+</div>
+<script src="assets.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
