@@ -1,25 +1,57 @@
-# Trio Wek Wek Adventure’s
+# Trio Wek Wek Adventure's
 
-Game platformer 2D ala Mario Bros, dibuat dengan HTML + CSS + JavaScript murni (tanpa library).
+Game platformer 2D bertema petualangan, dibuat menggunakan HTML, CSS, dan JavaScript murni tanpa library tambahan.
 
-## Cara menjalankan
-- Cepat: buka `trio-wek-wek-satu-file.html` di browser (semua aset sudah tertanam, tidak perlu file lain).
-- Versi proyek: buka `index.html` di browser. Jangan pindahkan folder `assets/`.
-- Untuk dipasang di hosting: upload isi folder ini apa adanya (index.html, style.css, game.js, assets.js, folder assets).
+## Menjalankan game
 
-## Struktur
-- `index.html` : kerangka halaman dan menu
-- `style.css`  : tampilan menu, kartu karakter, tombol layar
-- `game.js`    : seluruh logika game (fisika, level, musuh, suara)
-- `assets.js`  : daftar path gambar/suara dan ukuran frame animasi
-- `assets/images`, `assets/audio` : gambar dan suara
-- `tools/`     : skrip Python (Pillow + ffmpeg) untuk menyiapkan aset dari file mentah; `tpl3.html` adalah template versi satu file
+### Versi proyek (disarankan untuk pengembangan)
 
-## Mengubah game (di game.js)
-- Karakter pemain: array `CH` (nyawa `hp`, kecepatan `sp`, lompat `jv`, jeda tembak `cd`, damage `dm`).
-- Musuh: objek `ET` (nyawa, ukuran, kecepatan). Musuh tiap level: array `POOL`.
-- Level: fungsi `gen(L,cave)` (panjang level, jumlah duri, peti, platform, musuh).
-- Nama level: `FN`. Warna langit tiap level: `TINT`.
-- Mengganti gambar/suara: timpa file di `assets/` dengan nama sama (ukuran frame animasi ada di assets.js).
+1. Ekstrak folder proyek.
+2. Buka folder `trio-wek-wek-project` di VS Code.
+3. Jalankan `index.html` menggunakan browser atau ekstensi Live Server.
+4. Jangan memindahkan folder `assets`, karena file HTML dan JavaScript memuat aset dari folder tersebut.
 
-Kontrol: ← → / A D jalan, Spasi / W lompat, J / K tembak, T auto-tembak, Esc jeda. Di HP pakai tombol layar.
+### Versi satu file
+
+Buka `trio-wek-wek-satu-file.html` langsung di browser. Gambar dan audio sudah disematkan ke dalam file sehingga tidak memerlukan folder `assets`.
+
+## Struktur folder
+
+```text
+trio-wek-wek-project/
+├── index.html                  # Struktur halaman, menu, dan elemen game
+├── style.css                   # Seluruh aturan tampilan halaman
+├── assets.js                   # Daftar aset dan metadata ukuran sprite
+├── game.js                     # Logika permainan
+├── assets/
+│   ├── images/                 # Sprite, latar, tombol, dan ilustrasi
+│   └── audio/                  # Musik latar dan efek suara
+├── tools/
+│   ├── tpl3.html               # Template pembuat versi satu file
+│   ├── prep.py                 # Skrip persiapan aset tahap awal
+│   ├── prep2.py                # Skrip persiapan aset tahap kedua
+│   └── prep3.py                # Skrip persiapan aset tahap ketiga
+└── trio-wek-wek-satu-file.html # Hasil distribusi mandiri
+```
+
+## Bagian kode yang biasa diubah
+
+- **Karakter pemain:** array `CH` di `game.js` (nyawa, kecepatan, kekuatan lompatan, dan jeda serangan).
+- **Musuh:** objek `ET` dan daftar `POOL` di `game.js`.
+- **Level:** fungsi `gen()` serta daftar `FN` dan `TINT` di `game.js`.
+- **Aset:** daftar `A` di `assets.js`; ukuran frame sprite juga dicatat di sana.
+- **Tampilan:** ubah `style.css`.
+- **Susunan menu dan elemen halaman:** ubah `index.html`.
+
+## Kontrol
+
+- Bergerak: `←` / `→` atau `A` / `D`
+- Melompat: `Spasi` atau `W`
+- Menembak: `J` / `K`
+- Auto-tembak: `T`
+- Jeda: `Esc`
+- Perangkat layar sentuh: gunakan tombol yang tampil di layar.
+
+## Catatan
+
+Folder `tools` berisi skrip historis untuk mengolah aset dari berkas sumber mentah. Skrip tersebut menggunakan lokasi berkas sumber lokal yang tidak disertakan dalam paket ini, sehingga tidak diperlukan untuk menjalankan game. Untuk pengembangan sehari-hari, gunakan `index.html`, `style.css`, `assets.js`, dan `game.js` sebagai sumber utama.
