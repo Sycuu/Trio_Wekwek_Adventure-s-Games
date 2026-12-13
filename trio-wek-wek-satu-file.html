@@ -59,7 +59,7 @@ h2{margin:0;font-size:calc(var(--u)*3.2);color:#c2185b;text-shadow:0 calc(var(--
  <div id="set" class="scr hide"><h2>Setting</h2><div class="row"><button class="pill" id="sMusic"></button><button class="pill" id="sSfx"></button></div><div class="row"><button class="pill" id="sAuto"></button><button class="pill" id="sPad"></button></div><div class="row"><button class="pill" id="sFs"></button><button class="pill" id="sAll"></button></div><button class="pill" data-go="menu">‹ Kembali</button></div>
 </div>
 <div id="fs">⛶</div><div id="pause">⏸</div>
-<div id="pad"><div><img data-i="bleft" id="bl" style="width:calc(var(--u)*12)" alt="Kiri"><img data-i="bright" id="br" style="width:calc(var(--u)*12)" alt="Kanan"></div><div class="col"><div class="row" style="gap:calc(var(--u)*1.2)"><div class="rb" id="bs"><img data-i="shield" alt="Tameng"><i id="cs">0</i></div><div class="rb" id="bg"><img data-i="gren" alt="Granat"><i id="cg">0</i></div></div><div class="row" style="gap:calc(var(--u)*1.2)"><img data-i="bfire" id="bf" style="width:calc(var(--u)*19)" alt="Tembak"><img data-i="bjump" id="bj" style="width:calc(var(--u)*19)" alt="Jump"></div></div></div>
+<div id="pad"><div><img data-i="bleft" id="bl" style="width:calc(var(--u)*12)" alt="Kiri"><img data-i="bright" id="br" style="width:calc(var(--u)*12)" alt="Kanan"></div><div class="col"><div class="row" style="gap:calc(var(--u)*1.2)"><div class="rb" id="bs"><img data-i="shield" alt="Tameng"><i id="cs">0</i></div><div class="rb" id="bg"><img data-i="gren" alt="Granat"><i id="cg">0</i></div></div><div class="row" style="gap:calc(var(--u)*1.2)"><img data-i="bjump" id="bj" style="width:calc(var(--u)*19)" alt="Jump"><img data-i="bfire" id="bf" style="width:calc(var(--u)*19)" alt="Tembak"></div></div></div>
 </div>
 <div id="rot">📱 Putar HP ke posisi landscape untuk layar yang lebih luas</div>
 <script>
@@ -69,7 +69,7 @@ const img={},names=Object.keys(A).filter(k=>typeof A[k]=='string'&&/^data:image|
 names.forEach(n=>{const i=new Image();i.onload=()=>loaded++;i.src=A[n];img[n]=i});
 document.querySelectorAll('[data-i]').forEach(e=>{e.src=A[e.dataset.i];e.draggable=false});
 const touch='ontouchstart' in window||navigator.maxTouchPoints>0;
-const S={music:1,sfx:1,auto:0,pad:touch?1:0,all:0,fs:1};
+const S={music:1,sfx:1,auto:0,pad:touch?1:0,all:0,fs:touch?1:0};
 let SV={coins:0,owned:[0],sel:0,unl:1,g:3,s:2};
 try{const j=JSON.parse(localStorage.getItem('twwa_save')||'null');if(j)SV=Object.assign(SV,j);else{const u=+localStorage.getItem('twwa_unl');if(u)SV.unl=u}}catch(e){}
 const save=()=>{try{localStorage.setItem('twwa_save',JSON.stringify(SV))}catch(e){}};
@@ -157,15 +157,13 @@ function fit(){const vw=innerWidth,vh=innerHeight,a=vw/vh;let cw,ch;if(a>=640/54
 addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();
 const inFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
 function enterFs(){const e=document.documentElement;try{if(!inFs()){(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}}catch(_){}}
-let fsTried=0;const firstFs=()=>{if(fsTried)return;fsTried=1;if(S.fs)enterFs()};addEventListener('pointerdown',firstFs);addEventListener('keydown',firstFs);
 $('#fs').onclick=()=>{try{if(inFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else enterFs()}catch(_){}};
 function updCoins(){document.querySelectorAll('.coinsN').forEach(e=>e.textContent=SV.coins)}
 function say(id,t){const m=$('#'+id);m.textContent=t;clearTimeout(m._t);m._t=setTimeout(()=>m.textContent='',2200)}
 const stat=c=>'❤ '+c.hp+' · '+(c.sp>315?'⚡ cepat':c.sp<260?'⚡ santai':'⚡ normal')+(c.dm>1?' · 💥 kuat':'');
-function pickChar(i){sel=i;SV.sel=i;if(paused&&P){const c=CH[i],r=P.hp/P.mhp;P.mhp=c.hp;P.hp=Math.max(1,Math.round(r*c.hp));P.atk=0}save();buildChars()}
 function buildChars(){updCoins();const g=$('#cards');g.innerHTML='';CH.forEach((c,i)=>{const own=SV.owned.includes(i),d=document.createElement('div');d.className='card'+(own&&i==sel?' sel':'')+(own?'':' lk');
  d.innerHTML=`<img class="ch" src="${A[c.id]}" alt=""><b>${c.n}</b><span>${stat(c)}</span><span class="pr">${own?(i==sel?'✔ Dipakai':'Pilih'):'🔒 🪙 '+c.price}</span>`;
- d.onclick=()=>{if(!own){say('cmsg','Beli dulu di Marketplace (🪙 '+c.price+')');return}pickChar(i)};g.appendChild(d)})}
+ d.onclick=()=>{if(!own){say('cmsg','Beli dulu di Marketplace (🪙 '+c.price+')');return}sel=i;SV.sel=i;paused=false;save();buildChars()};g.appendChild(d)})}
 let shopTab='c';
 function buy(kind,i){if(kind=='c'){const c=CH[i];if(SV.coins<c.price){say('smsg','Koin belum cukup 🪙');return}SV.coins-=c.price;SV.owned.push(i);say('smsg','Berhasil membeli '+c.n+'!')}
  else{const p=kind=='g'?40:50;if(SV.coins<p){say('smsg','Koin belum cukup 🪙');return}SV.coins-=p;if(kind=='g')SV.g+=3;else SV.s+=2;say('smsg',kind=='g'?'Granat +3!':'Tameng +2!')}

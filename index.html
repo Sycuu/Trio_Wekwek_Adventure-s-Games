@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Trio Wek Wek Adventure’s</title>
+<meta name="claude:search" content="Game platformer 2D bergaya Mario Bros berjudul Trio Wek Wek Adventure’s dengan 8 level, 10 karakter chibi yang bisa dibeli dengan koin di marketplace, tameng dan granat terbatas, serta musuh seperti hantu, mumi, laba-laba, koboi penembak, dan monster Tugas yang berubah seram. Mainkan layar penuh di HP maupun laptop dengan tombol sentuh atau keyboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="960" height="540"></canvas>
+<div id="ui">
+ <div id="menu" class="scr"><img id="logo" data-i="logo" alt="Trio Wek Wek Adventure’s"><img class="mb" data-i="bstart" data-go="start" style="width:calc(var(--u)*26)" alt="Start"><div class="row"><img class="mb" data-i="blevel" data-go="levels" style="width:calc(var(--u)*17)" alt="Level"><img class="mb" data-i="bchar" data-go="chars" style="width:calc(var(--u)*17)" alt="Pilih Karakter"><img class="mb" data-i="bmarket" data-go="shop" style="width:calc(var(--u)*19)" alt="Marketplace"><img class="mb" data-i="binfo" data-go="info" style="width:calc(var(--u)*17)" alt="Informasi"><img class="mb" data-i="bset" data-go="set" style="width:calc(var(--u)*17)" alt="Setting"></div></div>
+ <div id="levels" class="scr hide"><img data-i="blevel" style="width:calc(var(--u)*20)" alt="Level"><div id="lgrid"></div><button class="pill" data-go="menu">‹ Kembali</button></div>
+ <div id="chars" class="scr hide"><h2>Pilih Karakter</h2><div class="coinbar">🪙 <span class="coinsN"></span></div><div class="msg" id="cmsg"></div><div class="cards" id="cards"></div><div class="row"><button class="pill" data-go="menu">‹ Kembali</button><img class="mb" data-i="bstart" data-go="start" style="width:calc(var(--u)*15)" alt="Start"></div></div>
+ <div id="shop" class="scr hide"><img data-i="bmarket" style="width:calc(var(--u)*22)" alt="Marketplace"><div class="coinbar">🪙 <span class="coinsN"></span></div><div class="row"><button class="pill" id="tabC">Karakter</button><button class="pill" id="tabW">Senjata</button></div><div class="msg" id="smsg"></div><div class="cards" id="shopcards"></div><button class="pill" data-go="menu">‹ Kembali</button></div>
+ <div id="info" class="scr hide"><h2>Informasi</h2><div class="txt"><p><b>Tujuan tiap level:</b> cari <b>kunci emas</b> → masuk pintu ke <b>Ruang Bawah Tanah</b> → ambil <b>kunci kedua</b> → kembali lewat pintu itu → cari <b>pintu keluar</b>. Masuk pintu dengan <b>berdiri diam sebentar</b> di depannya.</p><p><b>Kontrol:</b> ← → / A D jalan · Spasi / W lompat · J / K tembak · <b>H tameng</b> · <b>G granat</b> · T auto-tembak · Esc jeda. Di HP pakai tombol layar. Tombol ⛶ untuk layar penuh.</p><p><b>Senjata terbatas:</b> 🛡 tameng menahan semua serangan musuh selama 5 detik. 💣 granat meledak dan melukai musuh di sekitarnya. Jumlahnya terbatas: temukan di level atau beli di Marketplace.</p><p><b>Koin:</b> ambil koin, kalahkan musuh, dan selesaikan level untuk membeli karakter baru. <b>Awas koboi</b>: dia menembak dari jauh, lompat atau pakai tameng! Monster <b>Tugas</b> berubah seram kalau didekati.</p></div><button class="pill" data-go="menu">‹ Kembali</button></div>
+ <div id="set" class="scr hide"><h2>Setting</h2><div class="row"><button class="pill" id="sMusic"></button><button class="pill" id="sSfx"></button></div><div class="row"><button class="pill" id="sAuto"></button><button class="pill" id="sPad"></button></div><div class="row"><button class="pill" id="sFs"></button><button class="pill" id="sAll"></button></div><button class="pill" data-go="menu">‹ Kembali</button></div>
+</div>
+<div id="fs">⛶</div><div id="pause">⏸</div>
+<div id="pad"><div><img data-i="bleft" id="bl" style="width:calc(var(--u)*12)" alt="Kiri"><img data-i="bright" id="br" style="width:calc(var(--u)*12)" alt="Kanan"></div><div class="col"><div class="row" style="gap:calc(var(--u)*1.2)"><div class="rb" id="bs"><img data-i="shield" alt="Tameng"><i id="cs">0</i></div><div class="rb" id="bg"><img data-i="gren" alt="Granat"><i id="cg">0</i></div></div><div class="row" style="gap:calc(var(--u)*1.2)"><img data-i="bfire" id="bf" style="width:calc(var(--u)*19)" alt="Tembak"><img data-i="bjump" id="bj" style="width:calc(var(--u)*19)" alt="Jump"></div></div></div>
+</div>
+<div id="rot">📱 Putar HP ke posisi landscape untuk layar yang lebih luas</div>
+<script src="assets.js"></script>
+<script>
+// Migrasi pengaturan lama: pastikan auto-tembak awalnya OFF satu kali.
+// Setelah pengguna mengubah setting secara manual, pilihan barunya tetap tersimpan.
+try {
+  const migrationKey = 'twwa_auto_default_off_v1';
+  if (!localStorage.getItem(migrationKey)) {
+    const savedSettings = JSON.parse(localStorage.getItem('twwa_save') || 'null');
+    if (savedSettings && typeof savedSettings === 'object') {
+      savedSettings.auto = 0;
+      localStorage.setItem('twwa_save', JSON.stringify(savedSettings));
+    }
+    localStorage.setItem(migrationKey, '1');
+  }
+} catch (error) {
+  console.warn('Pengaturan auto-tembak tidak dapat dimigrasikan:', error);
+}
+</script>
+<script src="game.js"></script>
+</body>
+</html>
