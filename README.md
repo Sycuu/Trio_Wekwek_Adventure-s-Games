@@ -1,57 +1,26 @@
-# Trio Wek Wek Adventure's
+# Trio Wek Wek Adventure’s
 
-Game platformer 2D bertema petualangan, dibuat menggunakan HTML, CSS, dan JavaScript murni tanpa library tambahan.
+Game platformer 2D ala Mario Bros (HTML + CSS + JavaScript murni, tanpa library).
 
-## Menjalankan game
+## Cara menjalankan
+- Cepat: buka `trio-wek-wek-satu-file.html` di browser (semua aset tertanam).
+- Versi proyek: buka `index.html` (jangan pindahkan folder `assets/`).
+- Online: upload semua isi folder ini ke hosting (GitHub Pages, Netlify, dll).
 
-### Versi proyek (disarankan untuk pengembangan)
+## Fitur
+- 10 karakter (beli dengan koin di Marketplace), 8 level, kunci dan pintu, 2 area per level.
+- Senjata terbatas: tameng (H) dan granat (G); temukan di level atau beli di Marketplace.
+- Musuh baru: koboi penembak. Tugas berubah seram saat didekati.
+- Layar penuh otomatis menyesuaikan HP/laptop (tombol ⛶). Progres dan koin tersimpan di browser (localStorage).
 
-1. Ekstrak folder proyek.
-2. Buka folder `trio-wek-wek-project` di VS Code.
-3. Jalankan `index.html` menggunakan browser atau ekstensi Live Server.
-4. Jangan memindahkan folder `assets`, karena file HTML dan JavaScript memuat aset dari folder tersebut.
+## Struktur
+- `index.html`, `style.css`, `game.js` (logika), `assets.js` (daftar aset + ukuran frame animasi)
+- `assets/images`, `assets/audio`
+- `tools/` skrip Python untuk menyiapkan aset (Pillow, ffmpeg, rembg) dan template `tpl4.html`
 
-### Versi satu file
+## Mengubah game (game.js)
+- Karakter: array `CH` (hp, sp kecepatan, jv lompat, cd jeda tembak, dm damage, price harga).
+- Harga senjata: fungsi `buy()`. Koin: +1 per koin, + nyawa musuh saat dibunuh, +25 saat level selesai.
+- Musuh: objek `ET`; musuh per level: `POOL`; isi level: fungsi `gen()`.
 
-Buka `trio-wek-wek-satu-file.html` langsung di browser. Gambar dan audio sudah disematkan ke dalam file sehingga tidak memerlukan folder `assets`.
-
-## Struktur folder
-
-```text
-trio-wek-wek-project/
-├── index.html                  # Struktur halaman, menu, dan elemen game
-├── style.css                   # Seluruh aturan tampilan halaman
-├── assets.js                   # Daftar aset dan metadata ukuran sprite
-├── game.js                     # Logika permainan
-├── assets/
-│   ├── images/                 # Sprite, latar, tombol, dan ilustrasi
-│   └── audio/                  # Musik latar dan efek suara
-├── tools/
-│   ├── tpl3.html               # Template pembuat versi satu file
-│   ├── prep.py                 # Skrip persiapan aset tahap awal
-│   ├── prep2.py                # Skrip persiapan aset tahap kedua
-│   └── prep3.py                # Skrip persiapan aset tahap ketiga
-└── trio-wek-wek-satu-file.html # Hasil distribusi mandiri
-```
-
-## Bagian kode yang biasa diubah
-
-- **Karakter pemain:** array `CH` di `game.js` (nyawa, kecepatan, kekuatan lompatan, dan jeda serangan).
-- **Musuh:** objek `ET` dan daftar `POOL` di `game.js`.
-- **Level:** fungsi `gen()` serta daftar `FN` dan `TINT` di `game.js`.
-- **Aset:** daftar `A` di `assets.js`; ukuran frame sprite juga dicatat di sana.
-- **Tampilan:** ubah `style.css`.
-- **Susunan menu dan elemen halaman:** ubah `index.html`.
-
-## Kontrol
-
-- Bergerak: `←` / `→` atau `A` / `D`
-- Melompat: `Spasi` atau `W`
-- Menembak: `J` / `K`
-- Auto-tembak: `T`
-- Jeda: `Esc`
-- Perangkat layar sentuh: gunakan tombol yang tampil di layar.
-
-## Catatan
-
-Folder `tools` berisi skrip historis untuk mengolah aset dari berkas sumber mentah. Skrip tersebut menggunakan lokasi berkas sumber lokal yang tidak disertakan dalam paket ini, sehingga tidak diperlukan untuk menjalankan game. Untuk pengembangan sehari-hari, gunakan `index.html`, `style.css`, `assets.js`, dan `game.js` sebagai sumber utama.
+Kontrol: ← → / A D jalan, Spasi / W lompat, J / K tembak, H tameng, G granat, T auto-tembak, Esc jeda.
